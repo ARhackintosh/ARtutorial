@@ -16,14 +16,14 @@ jobs:
 
     steps:
     - name: Checkout 🛎️
-      uses: actions/checkout@v3 
+      uses: actions/checkout@v4
       with:
         persist-credentials: false
         fetch-depth: '0'
 
     # setup python
     - name: Set up Python 3.10
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: 3.10.*
 
@@ -42,24 +42,8 @@ jobs:
       run: cp _headers site/_headers
 
     - name: Publish to Cloudflare Pages
-      uses: cloudflare/pages-action@1
+      uses: cloudflare/wrangler-action@v3
       with:
         apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         accountId: ${{ secrets.CLOUDFLARE_ID }}
-        projectName: ${{ secrets.CLOUDFLARE_PROJECT_NAME }}
-        directory: site
-        gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-
-    - name: Cache pip files
-      uses: actions/cache@v3.0.9
-      env:
-        cache-name: pip-reg
-      with:
-        path: $HOME/.cache/pip
-        key: pip-reg
-
-    - name: Cache Mkdocs files
-      uses: actions/cache@v3
-      with:
-        key: ${{ github.ref }}
-        path: .cache
+        command: pages deploy site --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME }} --branch=${{ github.ref_name }}
