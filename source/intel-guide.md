@@ -171,4 +171,4 @@ pmset -g
 - [ ] AppleALC/البديل.
 - [ ] `ocvalidate` بلا أخطاء.
 
-لمزيد من التفاصيل لكل جيل، راجع صفحات Dortania الخاصة بـ[Coffee Lake](https://dortania.github.io/OpenCore-Install-Guide/config.plist/coffee-lake.html) و[Comet Lake](https://dortania.github.io/OpenCore-Install-Guide/config.plist/comet-lake.html). الصفحات القديمة في [الأرشيف](archive.md) مبنية على Big Sur ولا تُستخدم كمرجع مباشر لـTahoe.
+لمزيد من التفاصيل لكل جيل، راجع صفحات Dortania الخاصة بـ[Coffee Lake](https://dortania.github.io/OpenCore-Install-Guide/config.plist/coffee-lake.html) و[Comet Lake](https://dortania.github.io/OpenCore-Install-Guide/config.plist/comet-lake.html).

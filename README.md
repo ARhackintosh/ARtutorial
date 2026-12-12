@@ -53,12 +53,8 @@
 │   ├── troubleshooting.md
 │   ├── glossary.md
 │   ├── sources.md
-│   ├── archive.md
-│   ├── nvidia-gpu.md
-│   ├── config-setup/      # إعدادات مرجعية قديمة (Big Sur)
-│   ├── EFI-setup/         # شرح قديم محفوظ للأرشيف
-│   ├── Installation/      # شرح قديم محفوظ للأرشيف
-│   └── making-installer/  # شرح قديم محفوظ للأرشيف
+│   ├── legacy-installer.md # الطريقة القديمة: Catalina أو أقدم فقط
+│   └── img/                # صور الدليل + صور الطريقة القديمة
 ├── mkdocs.yml
 ├── requirements.txt
 └── overrides/
