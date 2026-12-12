@@ -98,7 +98,7 @@ description: دليل عربي شامل لتثبيت macOS 26 Tahoe على أج�
 | **3. التثبيت** | [إنشاء المثبت](installation-guide.md) · [Intel](intel-guide.md) · [AMD](amd-guide.md) · [NVIDIA (تجريبي)](nvidia-gpu.md) · [لابتوب](laptop-guide.md) |
 | **4. ما بعد التثبيت** | [الخطوات الأساسية](post-installation.md) · [تحديثات macOS](macos-updates.md) |
 | **5. عند المشاكل** | [استكشاف الأخطاء](troubleshooting.md) · [المصطلحات](glossary.md) |
-| **المراجع** | [المصادر](sources.md) · [الأرشيف القديم](archive.md) |
+| **المراجع** | [المصادر](sources.md) · [الطريقة القديمة (Catalina أو أقدم)](legacy-installer.md) |
 
 ## مبادئ هذا الدليل
 
