@@ -9,11 +9,7 @@ docs_dir: 'source'
 
 # صفحات فارغة/قديمة غير مكتملة: لا تُبنى ولا تظهر في الموقع.
 exclude_docs: |
-  amd-gpu.md
-  gpu-config/nvidia.md
-  gpu-config/nvidia-audio.md
-  fix-problems/readm.md
-  extra/local-bmc/README.md
+  extra/LICENSE.md
 
 plugins:
   - autolinks
