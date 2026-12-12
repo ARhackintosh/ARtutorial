@@ -50,14 +50,14 @@ theme:
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: deep purple
-      accent: light blue
+      accent: amber
       toggle:
         icon: material/brightness-4
         name: التبديل إلى الوضع الفاتح
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: deep purple
-      accent: light blue
+      accent: amber
       toggle:
         icon: material/brightness-7
         name: التبديل إلى الوضع الداكن
