@@ -1,190 +1,135 @@
 ---
 comments: true
+description: دليل عربي شامل لتثبيت macOS 26 Tahoe على أجهزة Intel وAMD باستخدام OpenCore، مع تغطية اللابتوبات والتحديثات وحل المشاكل.
 ---
-# اهلا بك في الاصدار الثاني من شرح تثبيت الهاكنتوش من [مجتمع هاكنتوش بالعربي](https://هاكنتوش.com)
 
-<div align="center">
-<img src="../../img/artutorial-logo.webp" style="height: 30% !important;width: 30% !important;" alt="ARtutorial" />
+# دليل الهاكنتوش بالعربي
 
-<h2> تم بناء الشرح على اصدار اوبن كور <a href="{{ oc.git }}">{{ oc.version }}</a> </h2>
+<div align="center" markdown>
 
-<p><a class="center-me md-button md-button--primary" href="start" style="margin: auto;">ابدا</a></p> 
+<img src="img/artutorial-logo.webp" alt="ARtutorial" style="width: 180px; max-width: 40%;" loading="lazy">
 
-<details class="success" open="open"><summary>ادعمنا</summary><p><a href="https://www.buymeacoffee.com/arhackintosh" target="_blank" rel="noopener" rel="noreferrer"><img class="skip-lightbox" src="https://هاكنتوش.com/img/bmc.png" alt="Buy Me A Coffee" style="height: 40px !important;width: 140px !important;"></details>
+**دليل عملي لتثبيت macOS 26 Tahoe على أجهزة Intel وAMD**
+
+مبني على **OpenCore {{ oc.version }}** — آخر مراجعة: **ديسمبر 2026**
+
+[:material-rocket-launch: ابدأ من هنا](start.md){ .md-button .md-button--primary }
+[:material-format-list-checks: تحقق من التوافق](compatibility.md){ .md-button }
+[:material-lifebuoy: حل المشاكل](troubleshooting.md){ .md-button }
 
 </div>
 
-!!! note "ملاحظة"
+!!! danger "تحذير أساسي"
+    تثبيت نظام غير رسمي على عتاد غير مدعوم قد يؤدي إلى **فقدان البيانات** أو تعطّل الإقلاع أو تلف تثبيت Windows. خذ نسخة احتياطية كاملة من كل الأقراص المهمة، واحتفظ بفلاشة إقلاع تعمل. لا تستخدم هذا الدليل على جهاز يحتوي بياناتك الوحيدة.
 
-	مشروع هاكنتوش بالعربي تمت أرشفتة, ولن يتم تحديث هذا الشرح الا في حالة انضمام متطوعين جدد
-	
-	تفاصيل اكثر حول الارشفة موجوده بزر كامل التفاصيل بالاسفل.
-	اذا تريد المساهمة, زر الرابط اعلى الصفحة.
+## حالة الإصدارات
 
-???+ info "V2.10LTR-Big sur"
-	**الاصدار الذي يرافق أرشفة مشروع هاكنتوش بالعربي**
+| المكوّن | الإصدار المدعوم | ملاحظة |
+| :--- | :--- | :--- |
+| macOS | **26 Tahoe** | آخر إصدار كبير يدعم معالجات Intel |
+| OpenCore | **1.0.8** | صدر في 27 سبتمبر 2026 |
+| الحد الأدنى لـ Tahoe | OpenCore 1.0.5 | الإصدارات الأقدم لا تُقلع Tahoe بشكل موثوق |
+| Lilu | **1.7.2** | يصلح تعطل AMD على macOS 26 |
+| macOS 27 | غير مدعوم | لا يوجد Hackintosh رسمي لـ Golden Gate |
 
-	هذا الاصدار مصمم حتى يبقى يعمل لاطول مدة, وقمت ببعض التغييرات, مثل استخدام الصور من نسخه مثبته من شرح Dortania,
-	حتى تبقى تعمل بغض النظر عن اي تحديثات جديدة منهم.
-	
-	هذا التحديث ايضا يجلب ميزات وتصميم جديد, تحسن تجرب المستخدم كونه اخر اصدار لفترة طويلة:
+!!! info "لماذا Tahoe تحديدًا؟"
+    macOS 26 Tahoe هو آخر إصدار من macOS يدعم أجهزة Intel. macOS 27 Golden Gate انتقل بالكامل إلى Apple Silicon، لذلك لا يوجد مسار هاكنتوش موثوق له. إذا كنت تخطط لمشروع طويل الأمد، فاعتبر Tahoe نهاية الطريق على عتاد Intel.
 
-	<p><a class="center-me md-button md-button--primary" href="https://هاكنتوش.com/أرشفة-مشروع-هاكنتوش-بالعربي/" style="margin: auto;">كامل التفاصيل هنا</a></p> 
+## ماذا تريد أن تفعل؟
 
-	- تفعيل نظام تعليقات, يمكن فيه عبر حساب Github التعليق والسؤال, وهو بديل للمجتمع الذي تم ارشفته
-	- تصميم جديد, بينقل كل المعلومات والعناوين الفرعية الى القائمة الجانبيه, لاعطاء مساحة للمحتوى اكثر
-	- تغييرات جماليه للتصميم
-	- دعم الوضع الليلي والفاتح بنائا على تفضيلات جهاز المستخدم(عند اول زيارة فقط)
-	- تحسين دعم تكبير الصور, الان اصبح افضل بكثير و اسهل للاستخدام
-	- تغيير الرابط تلقائيا بنائا على موقع المستخدم على الصفحة
-	- انتقال لاستضافة CloudFlare, اكبر شبكة توصيل محتوى في العالم, لتسريع وصول الشرح للجميع خاصة مع انترنت ضعيف
-	- تغيير الى الشعار الجديد للشرح
-	- استخدام صور معاينة جديدة للشرح, ستظهر صورة مع وصف مخصص لكل صفحة, بدلا من الصوره السابقة
+<div class="grid cards" markdown>
 
-???+ info "V2.9-Big sur"
-	**V2.9.1-Big sur**
+- :material-clipboard-check: **أريد معرفة إن كان جهازي مدعومًا**
 
-	تحديث بسيط لعمل بعض الاصلاحات
-	والعودة لمنصة github
+    ---
 
-	عكس المعتاد, هذا التحديث تاخر اكثر من شهر
-	وذلك بسبب عدم تحديث فريق دورتانيا لشرحهم لاصدار 0.7.1
-	لذلك انتظرنا 0.7.2 لنصدر التحديث
+    راجع جداول المعالجات وكروت الشاشة والواي فاي والصوت قبل تحميل أي ملف.
 
-	<p><a class="center-me md-button md-button--primary" href="https://هاكنتوش.com/صدور-تحديث-v2-9-big-sur-لشرح-تثبيت-الهاكنتوش/" style="margin: auto;">كامل التغييرات هنا</a></p> 
+    [:octicons-arrow-left-24: دليل التوافق](compatibility.md)
 
-	ابرز التغييرات:
+- :material-usb-flash-drive: **أريد تجهيز فلاشة التثبيت**
 
-	- تخلي عن رفع نسخ واعتماد الركفري لماك بيج سر
-	- تعطيل secure boot بشكل افتراضي
-	- اضافات اعددات مخصصه من اجل اصدارات اقدم من بيج سر
-	- تصحيح بعض الاغلاط اللغوية
-	- تحديث التعريفات 
-	- تحديث روابط المجتمع
-	- اول اصدار من Codeberg!
-	- دعم اوبن كور [v0.7.2](https://github.com/acidanthera/OpenCorePkg/releases/tag/0.7.2)
+    ---
 
-??? info "V2.8-Big sur"
-	**v2.8.2-Big sur**
-	- دعم اوبن كور 0.7.0
-	
-	رحبو معنا باكبر تحديث للشرح!, اكثر من 190 تعديل!
+    إنشاء مثبت macOS من macOS أو Windows أو Linux، مع ملف EFI الجاهز.
 
-	<p><a class="center-me md-button md-button--primary" href="https://هاكنتوش.com/صدور-تحديث-v2-8-big-sur-لشرح-تثبيت-الهاكنتوش/" style="margin: auto;">كامل التغييرات هنا</a></p> 
+    [:octicons-arrow-left-24: إنشاء المثبت](installation-guide.md)
 
-	ابرز التغييرات:
+- :material-cog: **أريد بناء EFI من الصفر**
 
-	- تحويل طريقه عمل الكونفقات الى السامبل
-	- تحديث صفحات الكونفقات و اضافه صور وتفاصيل اكثر
-	- توضيح صفحات مثل البدايه وصفحه اوبن كور
-	- دعم اوبن كور [v0.6.9](https://github.com/acidanthera/OpenCorePkg/releases/tag/0.6.9)
+    ---
 
-??? info "V2.7-Big sur"
-	تحديث شهر ابريل للشرح ياتي مع دعم [اوبن كور 0.6.8](https://github.com/acidanthera/OpenCorePkg/releases/tag/0.6.8) وتغييرات جديد لتحسين تجربتك للشرح
+    OpenCore، الكيكستات، SSDT، و`config.plist` بالتفصيل.
 
-	<p><a class="center-me md-button md-button--primary" href="https://هاكنتوش.com/%d8%b5%d8%af%d9%88%d8%b1-%d8%aa%d8%ad%d8%af%d9%8a%d8%ab-v2-7-big-sur-%d9%84%d8%b4%d8%b1%d8%ad-%d8%aa%d8%ab%d8%a8%d9%8a%d8%aa-%d8%a7%d9%84%d9%87%d8%a7%d9%83%d9%86%d8%aa%d9%88%d8%b4/" style="margin: auto;">كامل التغييرات هنا</a></p> 
+    [:octicons-arrow-left-24: دليل OpenCore](opencore-guide.md) · [:octicons-arrow-left-24: إعداد الكونفق](efi-configuration.md)
 
-	ابرز التغييرات:
+- :material-cpu-64-bit: **لدي جهاز Intel**
 
-	- تصحيح ترخيص الشرح ل AGPLv3
-	-  فصل الصور التي لا تتبع الترخيص
-	- دعم اوبن كور 0.6.8
+    ---
 
-??? info "V2.6-Big sur"
-	تحديث شهر مارس للشرح ياتي مع دعم [اوبن كور 0.6.7](https://github.com/acidanthera/OpenCorePkg/releases/tag/0.6.7) وتغييرات جديد لتحسين تجربتك للشرح
+    إعدادات الجيل الثامن والتاسع والعاشر، وتسريع الرسوميات والصوت.
 
-	<p><a class="center-me md-button md-button--primary" href="https://هاكنتوش.com/%d8%b5%d8%af%d9%88%d8%b1-%d8%aa%d8%ad%d8%af%d9%8a%d8%ab-v2-6-big-sur-%d9%84%d8%b4%d8%b1%d8%ad-%d8%aa%d8%ab%d8%a8%d9%8a%d8%aa-%d8%a7%d9%84%d9%87%d8%a7%d9%83%d9%86%d8%aa%d9%88%d8%b4/" style="margin: auto;">كامل التغييرات هنا</a></p> 
+    [:octicons-arrow-left-24: دليل Intel](intel-guide.md)
 
-	ابرز التغييرات:
+- :material-amd: **لدي جهاز AMD Ryzen**
 
-	- توافق مع اصدار اوبن كور 0.6.7
-	- رفع نسخه macOS 11.2.3 Big Sur
+    ---
 
-??? info "V2.5-Big sur"
-	تحديث شهر فبراير للشرح ياتي مع دعم [اوبن كور 0.6.6](https://github.com/acidanthera/OpenCorePkg/releases/tag/0.6.6) وتغييرات جديد لتحسين تجربتك للشرح
+    باتشات AMD Vanilla، إعدادات اللوحة، وقيود النظام.
 
-	<p><a class="center-me md-button md-button--primary" href="https://هاكنتوش.com/صدور-v2-5-big-sur/" style="margin: auto;">كامل التغييرات هنا</a></p> 
+    [:octicons-arrow-left-24: دليل AMD](amd-guide.md)
 
-	ابرز التغييرات:
+- :material-laptop: **لدي لابتوب**
 
-	- رفع نسخة macOS Big Sur 11.2 الجديدة
-	- توافق مع اصدار اوبن كور 0.6.6
-	- اضافه ازرار توضيحيه
-	- اضافه طرق الدعم لمشروع هاكنتوش بالعربي
+    ---
 
-??? info "V2.4-Big sur"
-	تحديث طارئ لحل مشكله نسخ بيج سر, واستبدال برنامج BDU
+    اللمس، البطارية، السطوع، الكيبورد، وتعطيل كرت الشاشة المنفصل.
 
-	**[كامل التفاصيل هنا](https://هاكنتوش.com/صدور-تحديث-v2-4-big-sur-لشرح-تثبيت-الهاكنتوش/)**
+    [:octicons-arrow-left-24: دليل اللابتوب](laptop-guide.md)
 
-	ابرز التغييرات:
-	
-	- رفع نسخه جديده مع طريقه الحرق المباشر لل DMG
-	- استبدال BDU ب [Balena Ethcer](https://github.com/balena-io/etcher)
-	- تعديلات بسيطه في صفحه كاتلينا
+</div>
 
-??? info "V2.3-Big sur"
-	اكبر تحديث لشرح تثبيت الهاكنتوش من مجتمع هاكنتوش بالعربي.
-	نقوم فيه بتحديث جميع اقسام الشرح.
+## خريطة الدليل
 
-	**[كامل التغييرات هنا](https://هاكنتوش.com/صدور-تحديث-v2-3-big-sur-لشرح-تثبيت-الهاكنتوش/)**
+| المرحلة | الصفحات |
+| :--- | :--- |
+| **1. التحضير** | [البداية](start.md) · [التوافق](compatibility.md) · [إعدادات BIOS](bios-settings.md) |
+| **2. بناء EFI** | [OpenCore](opencore-guide.md) · [الكيكستات](kexts-guide.md) · [ACPI](acpi-guide.md) · [config.plist](efi-configuration.md) |
+| **3. التثبيت** | [إنشاء المثبت](installation-guide.md) · [Intel](intel-guide.md) · [AMD](amd-guide.md) · [NVIDIA (تجريبي)](nvidia-gpu.md) · [لابتوب](laptop-guide.md) |
+| **4. ما بعد التثبيت** | [الخطوات الأساسية](post-installation.md) · [تحديثات macOS](macos-updates.md) |
+| **5. عند المشاكل** | [استكشاف الأخطاء](troubleshooting.md) · [المصطلحات](glossary.md) |
+| **المراجع** | [المصادر](sources.md) · [الأرشيف القديم](archive.md) |
 
-	ابرز التغييرات:
-	
-	- تحديث الشرح للتوافق مع [اوبن كور](https://github.com/acidanthera/OpenCorePkg/releases/tag/0.6.5) اصدار 0.6.5
-	- استخدام شعار الشرح الجديد
-	- تحديث صفحات الكونفقات
-	- رفع نسخه جديده
+## مبادئ هذا الدليل
 
-??? info "V2.2-Big sur"
-	**[كامل التغييرات هنا](https://هاكنتوش.com/رسميا-صدور-تحديث-v2-2-big-sur-لشرح-تثبيت-الهاكنت/)**, تحديث جديد, نقدم فيه تصحيح لبعض الاخطاء, مع زيادة لعرض الشرح ومميزات جديدة!.
+1. **الوضوح قبل الاختصار:** نشرح سبب كل خيار، لا نطلب منك نسخ ملفات بلا فهم.
+2. **لا نخترع:** كل إصدار أو باتش موثق بمصدر، وما لم يُتحقق منه يُذكر صراحةً.
+3. **النسخ الاحتياطي أولًا:** أي خطوة قد تغيّر الأقراص أو الـEFI تبدأ بتحذير ونسخة احتياطية.
+4. **لا نخلط بين OpenCore وOCLP:** OpenCore هو محمّل الإقلاع الذي نستخدمه. OpenCore Legacy Patcher مشروع مختلف لأجهزة Mac الحقيقية.
+5. **لا نعد بنظام «كامل»:** بعض الميزات (FileVault، صوت تماثلي، Wi-Fi قديم، تعريفات NVIDIA غير الرسمية) لا تعمل أو تعمل بشكل جزئي على Tahoe.
 
-	ابرز التغييرات:
-	
-	- تحديث الشرح للتوافق مع [اوبن كور](https://github.com/acidanthera/OpenCorePkg/releases/tag/0.6.4) اصدار 0.6.4
-	- زيادة عرض الشرح
-	- اضافه دعم الواجهه الرسومية في الاوبن كور
-	- اضافه طريقه اخفاء قائمة الاقلاع الخاصة باوبن كور عند الاقلاع
-	- وغيرها من التغييرات الموجوده في الموضوع على الموقع
+## تنبيهات Tahoe المهمة
 
+!!! warning "قيود يجب معرفتها قبل البدء"
+    - **FileVault:** لا يُنصح بتفعيله على الهاكنتوش في Tahoe؛ قد يسبب فشل إقلاع يصعب استرجاعه.
+    - **الصوت التماثلي:** AppleHDA أُزيل من macOS 26، لذلك AppleALC لا يشغّل مكبرات الصوت أو منفذ السماعات التماثلي. HDMI/DP/USB audio يعمل. البديل VoodooHDA بجودة أقل.
+    - **WhateverGreen وAMD:** توجد مشاكل connector patching على Tahoe. عند حدوث Kernel Panic متعلق بـAMD، قد يكون الحل إزالة WhateverGreen وتطبيق باتش AGDP يدويًا.
+    - **تحديثات OTA:** تحتاج RestrictEvents مع `revpatch=sbvmm` و`SecureBootModel=Disabled`.
+    - **واي فاي Broadcom:** الدعم الأصلي أُزيل منذ Sonoma. `AppleBCMWLANCompanion` يعيد الدعم جزئيًا لشرائح محددة (BCM43602/BCM4350)، وهو تجريبي ويتطلب VT-d وملفات firmware (لا يعمل على AMD).
+    - **NVIDIA:** كروت Turing وما بعده (GTX 16/RTX 20–50) يمكن أن تعمل عبر تعريف NullMoth التجريبي، لكن التحقق الفعلي محدود جدًا. الكروت الأقدم بلا دعم.
+    - **macOS 27:** لا يدعم أجهزة Intel، ولا يوجد دليل هاكنتوش لها.
 
-??? info "V2.1-Big sur"
-	**[كامل التغييرات هنا](https://هاكنتوش.com/رسميا-صدور-تحديث-v2-1-big-sur-لشرح-تثبيت-الهاكنت/)**, تحديث فيه تحسينات هامه لحسين تجربتكم في عالم الهاكنتوش.
+## المساهمة
 
-	ابرز التغييرات:
-	
-	- تحديث الشرح للتوافق مع [اوبن كور](https://github.com/acidanthera/OpenCorePkg/releases/tag/0.6.3) اصدار 0.6.3
-	- اضافه صور لصفحه بعد التثبيت, للتوضيح
-	- اضافه روابط تيليجرام و دسكرود
-	- تحديث نسخه bigsur 
-	- تنبيه عدم دعم ssdttime للماك
-	- اضافه احتمال عدم الحاجه ل ssdt-awac
-	- والمزيد من التغييرات
+هذا المشروع مجتمعي. إذا وجدت خطأً أو معلومة قديمة، افتح Issue أو Pull Request مع المصدر وتاريخ التحقق. لا تحذف صفحات قديمة قبل نقلها إلى الأرشيف.
 
-??? info "V2.0-Big sur"
-	**الاصدار الرسمي للشرح**
-	**[كامل التفاصيل هنا](https://هاكنتوش.com/رسميا-اصدار-شرح-الهاكنتوش-v2-0-big-sur/)**
-	هذا اكبر تحديث لشرح الهاكنتوش ويحتوي فيه:
-	
-	- دعم ماك Big sur
-	- تحويل الى اوبن كور بالكامل
-	- صفحه بدايه جديدة بالكامل
-	- صفحه كيكستات مفصله بشكل اكبر وتعريفات اكثر
-	- اضافه صفحه مخصصه لشرح وملفات ال ACPI
-	- شرح لكيفيه انشاء كونفقات اوبن كور من الجيل الثالث الى العاشر للابتوبات والمكتبي
-	- دعم الجيل العاشر (ice lake و Comet lake)
-	- دعم معالجات AMD لاخر التحديثات
+## المصادر الأساسية
 
-## فريق المتطوعين
+- [Dortania OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide/)
+- [Dortania: macOS 26 Tahoe](https://dortania.github.io/OpenCore-Install-Guide/extras/tahoe.html)
+- [Acidanthera OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
+- [AMD-OSX AMD Vanilla](https://github.com/AMD-OSX/AMD_Vanilla)
+- [NullMoth NVIDIA Driver](https://github.com/nullmoth/nvidia-macos-driver) — تعريف NVIDIA تجريبي
+- [CorpNewt Tools](https://github.com/corpnewt)
 
-الكاتب الاساسي : [FarisZR](https://forum.هاكنتوش.com/u/fariszr) 
-
-## المصادر
-
-تم بناء الشرح على شرح [Dortania](https://github.com/dortania) المخصص لتثبيت الهاكنتوش مع اوبن كور, شكر خاص لفريق دورتانيا :
-
-https://dortania.github.io/OpenCore-Install-Guide/
-
-ايضا شكر خاص لفريق [AMDOSX](https://amd-osx.com/) لان بدونهم لن يكون دعم معالجات AMD ممكن.
-
-اخيرا شكرا للمطور السكربتات الاساسيه التي سهلت العديد من المهمات في الهاكنتوش وهو [CorpNewt](https://github.com/corpnewt)
+القائمة الكاملة مع تواريخ التحقق في [صفحة المصادر](sources.md).
