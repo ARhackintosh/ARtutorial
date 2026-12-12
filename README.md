@@ -1,65 +1,106 @@
-  
-# (v2)الاصدار الثاني من شرح تثبيت الهاكنتوش من [هاكنتوش بالعربي](https://هاكنتوش.com)
+# دليل الهاكنتوش بالعربي — الإصدار الحديث (macOS 26 Tahoe)
 
-![dev-Build](https://github.com/ARhackintosh/ARtutorial/workflows/dev-Build/badge.svg) ![Release-Build](https://github.com/ARhackintosh/ARtutorial/workflows/Release-Build/badge.svg)
-<div align="center">
-  
-![logo](./source/img/artutorial-logo.webp)
+دليل عربي عملي لتثبيت macOS 26 Tahoe على أجهزة Intel وAMD المكتبية، مع تغطية خاصة للابتوبات، باستخدام **OpenCore 1.0.8**. هذا المستودع هو مصدر موقع التوثيق المبني بـ [MkDocs](https://www.mkdocs.org/) وثيم [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
 
-</div>
+!!! warning "قبل أي شيء"
+    الهاكنتوش تجربة تعليمية وعملية غير رسمية. أنت مسؤول بالكامل عن جهازك وبياناتك. **خذ نسخة احتياطية كاملة قبل البدء**، ولا تستخدمه كنظام وحيد لبيانات مهمة أو عمل حساس.
 
-**مرخص تحت**:
+!!! tip "نصيحة مهمة"
+    الصبر هو الشيء المهم في هذه العملية لضمان تثبيت الهاكنتوش وعمله بالكامل، فلا تيأس.
 
-![license](https://www.gnu.org/graphics/agplv3-with-text-162x68.png)
+## حالة الدليل
 
-اهلا بكم في مصدر الاصدار الثاني (v2) من شرح تثبيت الهاكنتوش
-هنا نقوم بعمل جميع التعديلات على الشرح.
+| العنصر | الحالة |
+| :--- | :--- |
+| نظام التشغيل المستهدف | macOS 26 Tahoe (آخر إصدار يدعم Intel) |
+| OpenCore | 1.0.8 (صدر في 27 سبتمبر 2026) |
+| الحد الأدنى لـ Tahoe | OpenCore 1.0.5 |
+| Lilu المطلوب لـ Tahoe | 1.7.2 أو أحدث |
+| آخر مراجعة للمعلومات | 12 ديسمبر 2026 |
+| macOS 27 Golden Gate | **غير مدعوم** على أجهزة Intel ولا يوجد دليل هاكنتوش له |
 
-التعديلات يتم تطبيقها بشكل مباشر على [نسخه التطوير](https://tutorial.هاكنتوش.com/dev), وفي حاله عمل اصدار (release) سيتم دفعها للعامة (نسخه التطوير قد تحذف في حاله اصدار جديد).
+## ما الذي يغطيه الدليل؟
 
-نرحب بأي تعديلات من pull request للمزيد من التفاصيل تاكد من رؤيه [CONTRIBUTING.md](./CONTRIBUTING.md)
+- متطلبات العتاد والتوافق الحقيقي، بما في ذلك ما لا يعمل.
+- إعدادات BIOS/UEFI المشروحة، ولماذا كل خيار مطلوب.
+- بنية EFI وOpenCore و`config.plist` خطوة بخطوة.
+- الكيكستات الأساسية والاختيارية، وترتيب تحميلها.
+- ACPI وSSDT باستخدام SSDTTime.
+- إنشاء مثبت macOS من macOS أو Windows أو Linux.
+- أدلة منفصلة لـ Intel وAMD واللابتوبات، ودليل NVIDIA تجريبي.
+- ما بعد التثبيت، التحديثات، واستكشاف الأخطاء.
+- مصطلحات ومصادر موثقة، مع توضيح ما لم يتم التحقق منه.
 
-التعديلات يتم بنائها من dev-Build لنسخة التطوير ام النسخة الثابته يتم بنائها من Release-Build
+## بنية المستودع
 
-## ميزات الاصدار الثاني:
+```text
+.
+├── source/
+│   ├── index.md
+│   ├── start.md
+│   ├── compatibility.md
+│   ├── bios-settings.md
+│   ├── opencore-guide.md
+│   ├── efi-configuration.md
+│   ├── kexts-guide.md
+│   ├── acpi-guide.md
+│   ├── installation-guide.md
+│   ├── intel-guide.md
+│   ├── amd-guide.md
+│   ├── laptop-guide.md
+│   ├── post-installation.md
+│   ├── macos-updates.md
+│   ├── troubleshooting.md
+│   ├── glossary.md
+│   ├── sources.md
+│   ├── legacy-installer.md # الطريقة القديمة: Catalina أو أقدم فقط
+│   └── img/                # صور الدليل + صور الطريقة القديمة
+├── mkdocs.yml
+├── requirements.txt
+└── overrides/
+```
 
-- دعم ماك Big sur
-- تحويل الى اوبن كور بالكامل
-- صفحه بدايه جديدة بالكامل
-- صفحه كيكستات مفصله بشكل اكبر وتعريفات اكثر
-- اضافه صفحه مخصصه لشرح وملفات ال ACPI
-- شرح لكيفيه انشاء كونفقات اوبن كور من الجيل الثالث الى العاشر للابتوبات والمكتبي
-- دعم الجيل العاشر (ice lake و Comet lake)
-- دعم معالجات AMD لاخر التحديثات
-- اضافه طريقه اختبار التغييرات قبل اصدارها للعامه (نسخه التطوير على /dev)
+## بناء الموقع محليًا
 
-## بنيه الشرح
+يتطلب Python 3.10 أو أحدث. لا يحتاج البناء إلى Git؛ تواريخ التحقق مكتوبة يدويًا في الصفحات.
 
-الشرح مبني على برنامج[mkdocs](https://github.com/mkdocs/mkdocs/)
-مع ثيم [material](https://github.com/squidfunk/mkdocs-material)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+mkdocs serve
+```
 
-الشرح مكتوب بصيغه markdown
-اذا كنت لا تعرف طريقه الكتابه بصيغه markdown اتبع هذا [الشرح](https://academy.hsoub.com/apps/productivity/%D9%83%D9%8A%D9%81-%D8%AA%D9%83%D8%AA%D8%A8-%D8%A8%D8%B5%D9%8A%D8%BA%D8%A9-%D9%85%D8%A7%D8%B1%D9%83%D8%AF%D8%A7%D9%88%D9%86-%D8%A8%D8%A8%D8%B3%D8%A7%D8%B7%D8%A9-r290/) 
+ثم افتح `http://127.0.0.1:8000`.
 
-ايضا ننصح بستخدام [المحرر رمز](https://ramz.netlify.app/) لتحرير الشرح لدعمه اللغه العربيه وصيغه markdown
+لبناء نسخة ثابتة:
 
-**تاكد من حذف ``<div dir="rtl">`` من بعض الملفات ثم اعاده اضافتها بعد الانتهاء من التعديل**
+```bash
+mkdocs build --clean
+```
 
-بالاضافه الى بعض الخصائص الاضافيه مثل
+ناتج البناء يكون في `site/`.
 
-1. [Admonition](https://squidfunk.github.io/mkdocs-material/extensions/admonition/)
-2. [critc](https://squidfunk.github.io/mkdocs-material/extensions/pymdown/#critic)
-3. [Details](https://squidfunk.github.io/mkdocs-material/extensions/pymdown/#details)
-4. [Tabbed](https://squidfunk.github.io/mkdocs-material/extensions/pymdown/#tabbed)
-5. [Tasklist](https://squidfunk.github.io/mkdocs-material/extensions/pymdown/#tasklist)
-6. [MagicLink](https://squidfunk.github.io/mkdocs-material/extensions/pymdown/#magiclink)
-7. [css مخصص](./docs/extra.css)
-8. [Caret, Mark & Tilde](https://squidfunk.github.io/mkdocs-material/reference/formatting/#caret-mark-tilde)
+## المساهمة
 
-جميع التغييرات يتم بنائها من drone ci 
-ثم على حسب الفرع يدفعها لنسخه التطوير ام الصفحه الرئيسية
+- افتح Issue قبل التغييرات الكبيرة.
+- لا تضف إعدادات أو باتشات لم تجرّبها أو لم توثق مصدرها.
+- عند تحديث إصدار OpenCore أو كيكست، حدّث تاريخ «آخر تحقق» في الصفحة ذات الصلة وفي `sources.md`.
+- لا تحذف الصفحات القديمة دون نقلها إلى الأرشيف وتوثيق سبب ذلك.
+- راجع [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**رابط الشرح**:
+## الترخيص
 
-https://tutorial.هاكنتوش.com
+هذا العمل مرخص تحت **AGPLv3**. راجع [LICENSE](LICENSE) و[ترخيص المحتوى](source/extra/LICENSE.md). الصور والعلامات التجارية المذكورة ملك لأصحابها.
 
+## شكر وتقدير
+
+يعتمد هذا الدليل على عمل مجتمعي هائل، أبرزهم:
+
+- [Dortania](https://dortania.github.io/) — أدلة OpenCore وتثبيت macOS.
+- [Acidanthera](https://github.com/acidanthera) — OpenCore وLilu وVirtualSMC والكيكستات الأساسية.
+- [AMD-OSX](https://github.com/AMD-OSX) — باتشات AMD Vanilla.
+- [CorpNewt](https://github.com/corpnewt) — ProperTree وGenSMBIOS وSSDTTime وUSBToolBox.
+- [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) — مشروع مختلف لأجهزة Mac الحقيقية، وليس بديلاً عن OpenCore في الهاكنتوش.
+- [Nullmoth](https://nullmothsystems.com/) — تعريف NVIDIA طرف ثالث تجريبي (Turing وما بعده). ليس تعريفًا رسميًا من Apple، وتغطيته محدودة؛ راجع [دليل NVIDIA](source/nvidia-gpu.md).

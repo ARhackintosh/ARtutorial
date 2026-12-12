@@ -1,21 +1,23 @@
-site_name: شرح تثبيت الهاكنتوش | هاكنتوش بالعربي
+site_name: دليل الهاكنتوش بالعربي
 site_url: https://tutorial.xn--mgbg4a8cpdl.com
 site_author: مجتمع هاكنتوش بالعربي
 repo_name: ARhackintosh/ARtutorial
 repo_url: https://github.com/ARhackintosh/ARtutorial
-copyright: حقوق هذا العمل محفوطه لهاكنتوش بالعربي تحت AGPLv3
-site_description: شرح تثبيت الهاكنتوش من هاكنتوش بالعربي هو اول واكبر شرح عربي لتثبيت الهاكنتوش مع دعم OpenCore وmacOS 11 Big Sur باللغة العربية.
+copyright: حقوق هذا العمل محفوظة لهاكنتوش بالعربي تحت AGPLv3 — آخر تحديث 2026
+site_description: دليل عربي شامل لتثبيت macOS 26 Tahoe على أجهزة Intel وAMD باستخدام OpenCore، مع تغطية اللابتوبات والتحديثات وحل المشاكل.
 docs_dir: 'source'
+
+# صفحات فارغة/قديمة غير مكتملة: لا تُبنى ولا تظهر في الموقع.
+exclude_docs: |
+  extra/LICENSE.md
 
 plugins:
   - autolinks
-  - search # necessary for search to work
+  - search
   - minify:
       minify_html: true
       minify_js: true
       minify_css: true
-  - git-revision-date-localized:
-      type: timeago
   - macros
   - social:
       cards_font: Tajawal
@@ -30,9 +32,14 @@ theme:
   features:
     - navigation.instant
     - navigation.tracking
+    - navigation.sections
     - toc.follow
     - toc.integrate
     - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.tooltips
+    - search.highlight
   language: ar
   font: false
   logo: img/artutorial-logo.webp
@@ -40,23 +47,20 @@ theme:
   icon:
     repo: fontawesome/brands/github
   palette:
-    # Palette toggle for dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: deep purple
-      accent: light blue
+      accent: amber
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
-
-    # Palette toggle for light mode
+        name: التبديل إلى الوضع الفاتح
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: deep purple
-      accent: light blue
+      accent: amber
       toggle:
         icon: material/brightness-7
-        name: Switch to dark mode
+        name: التبديل إلى الوضع الداكن
 
 extra:
   social:
@@ -69,50 +73,42 @@ extra:
     - icon: matrix
       link: https://matrix.to/#/#arhackintosh:utwente.io
   oc:
-    version: 0.7.2
-    git: https://github.com/acidanthera/OpenCorePkg/releases/tag/0.7.2
-
+    version: 1.0.8
+    git: https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.8
 
 extra_css:
   - extra/extra.css
 
 nav:
-    - الرئيسية: 'index.md'
-    - البداية: 'start.md'
-    - تجهيز ملف ال EFI:
-      - 'نقل ملفات اوبن كور': 'EFI-setup/Opencore.md'
-      - 'اختيار التعريفات | Kext': 'EFI-setup/gathering-kexts.md'
-      - 'ACPI': 'EFI-setup/ACPI.md'
-      - 'الكونفق': 'EFI-setup/config.md'
-    - تجهيز الكونفق:
-      - Intel(PC):
-        - 'الجيل الثالث' : 'config-setup/3rd-gen.md'
-        - 'الجيل الرابع و الخامس' : 'config-setup/4th-gen.md'
-        - 'الجيل السادس' : 'config-setup/6th-gen.md'
-        - 'الجيل السابع' : 'config-setup/7th-gen.md'
-        - 'الجيل الثامن والتاسع' : 'config-setup/8th-gen.md' 
-        - 'الجيل العاشر' : 'config-setup/10th-gen.md'
-      - 'Ryzen(PC)': 'config-setup/AMD.md'
-      - Intel(Laptop):
-        - 'الجيل الثالث' : 'config-setup/laptops/3rd-gen.md'
-        - 'الجيل الرابع' : 'config-setup/laptops/4th-gen.md'
-        - 'الجيل الخامس' : 'config-setup/laptops/5th-gen.md'
-        - 'الجيل السادس' : 'config-setup/laptops/6th-gen.md'
-        - 'الجيل السابع' : 'config-setup/laptops/7th-gen.md'
-        - 'الجيل الثامن' : 'config-setup/laptops/8th-gen.md'
-        - 'الجيل التاسع و comet lake' : 'config-setup/laptops/9th-gen.md'
-        - 'ice lake' : 'config-setup/laptops/ice-lake.md'
-    - تنزيل ونسخ الماك وال EFI:
-      - 'macOS 11 Big Sur - بيج سر' : 'making-installer/Big-sur.md'
-      - 'macOS 10.15 Catalina - كاتلينا او اقدم' : 'making-installer/Catalina-or-older.md'
-    - تثبيت الماك:
-      - 'الاقلاع': 'Installation/booting.md'
-      - 'بعد التثبيت': 'Installation/post-install.md'
-    - 'مجتمع هاكنتوش بالعربي': 'https://forum.هاكنتوش.com'
-    - 'تيليجرام': 'https://t.me/arhackintosh'
-    - 'ماتركس': 'https://matrix.to/#/#arhackintosh:utwente.io'
-
-
+  - الرئيسية: 'index.md'
+  - ابدأ من هنا: 'start.md'
+  - دليل التوافق: 'compatibility.md'
+  - إعدادات BIOS: 'bios-settings.md'
+  - بناء EFI:
+      - OpenCore: 'opencore-guide.md'
+      - إعداد config.plist: 'efi-configuration.md'
+      - الكيكستات: 'kexts-guide.md'
+      - ACPI وSSDT: 'acpi-guide.md'
+  - التثبيت:
+      - إنشاء المثبت والتثبيت: 'installation-guide.md'
+      - دليل Intel: 'intel-guide.md'
+      - دليل AMD: 'amd-guide.md'
+      - دليل NVIDIA (تجريبي): 'nvidia-gpu.md'
+      - دليل اللابتوب: 'laptop-guide.md'
+  - ما بعد التثبيت:
+      - الخطوات الأساسية: 'post-installation.md'
+      - تحديثات macOS: 'macos-updates.md'
+  - الدعم:
+      - استكشاف الأخطاء: 'troubleshooting.md'
+      - المصطلحات: 'glossary.md'
+  - إصدارات أقدم:
+      - الطريقة القديمة (Catalina أو أقدم): 'legacy-installer.md'
+  - المراجع:
+      - المصادر: 'sources.md'
+  - المجتمع:
+      - منتدى هاكنتوش بالعربي: 'https://forum.هاكنتوش.com'
+      - تيليجرام: 'https://t.me/arhackintosh'
+      - ماتريكس: 'https://matrix.to/#/#arhackintosh:utwente.io'
 
 markdown_extensions:
   - admonition
@@ -123,7 +119,8 @@ markdown_extensions:
   - pymdownx.magiclink
   - pymdownx.highlight
   - pymdownx.superfences
-  - pymdownx.tabbed
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.keys
   - pymdownx.tasklist:
       custom_checkbox: true
@@ -134,8 +131,8 @@ markdown_extensions:
   - pymdownx.tilde
   - meta
   - pymdownx.emoji:
-      emoji_index: !!python/name:materialx.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
       options:
         custom_icons:
           - overrides/.icons
