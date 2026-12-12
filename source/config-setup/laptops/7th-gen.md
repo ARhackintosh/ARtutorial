@@ -14,13 +14,13 @@ comments: true
 
 ## ACPI
 
-![ACPI](/img/config-setup/acpi-patch-laptops.png)
+![ACPI](../../img/config-setup/acpi-patch-laptops.png)
 
 ### Add
 
 هذا القسم مخصص لملفات SSDT/ACPI,
-كامل التفاصيل حول الملفات المطلوبه لكل جيل وطريقه عملها موجود في صفحه [ACPI](/EFI-setup/ACPI)
-بعد الاضافه تاكد من عمل [سنابشوت](/EFI-setup/config/#acpi)
+كامل التفاصيل حول الملفات المطلوبه لكل جيل وطريقه عملها موجود في صفحه [ACPI](../../EFI-setup/ACPI.md)
+بعد الاضافه تاكد من عمل [سنابشوت](../../EFI-setup/config.md#acpi)
 
 ### Delete
 
@@ -29,7 +29,7 @@ comments: true
 ### Patch
 
 ???+ note "Patch"
-	ضروري لتوجيه كل الاوامر المهمه ل [SSDT-XOSI](/EFI-setup/ACPI/#ssdt-xosiaml)
+	ضروري لتوجيه كل الاوامر المهمه ل [SSDT-XOSI](../../EFI-setup/ACPI.md#ssdt-xosiaml)
 
 	| العنوان | النوع | القيمة |
 	| :--- | :--- | :--- |
@@ -66,7 +66,7 @@ comments: true
 ### Add
 
 ???+ note "PciRoot(0x0)/Pci(0x2,0x0)"
-	هذا القسم مخصص لتحديد باتشات ال Framebuffer لكيكست [WhateverGreen](/EFI-setup/gathering-kexts#gpus)
+	هذا القسم مخصص لتحديد باتشات ال Framebuffer لكيكست [WhateverGreen](../../EFI-setup/gathering-kexts.md#gpus)
 
 	| AAPL,ig-platform-id | وصف |
 	| :--- | :--- |
@@ -120,7 +120,7 @@ comments: true
 
 ### Add
 
-قسم مخصص للكيكستات وترتيبها, لا تعدل شيء, لان عمليه [سنابشوت](/EFI-setup/config/#acpi) قامت باضافتها للكونفق
+قسم مخصص للكيكستات وترتيبها, لا تعدل شيء, لان عمليه [سنابشوت](../../EFI-setup/config.md#acpi) قامت باضافتها للكونفق
 
 ### Emulate
 
@@ -192,7 +192,7 @@ comments: true
 	| Vault | `Optional` | هذه كلمة, اكتبها مثل المكتوب بالظبط |
 
 ### Tools
-مستخدم لتشغيل ادوات حل المشاكل في الاوبن كور, [سنابشوت](/EFI-setup/config/#acpi)
+مستخدم لتشغيل ادوات حل المشاكل في الاوبن كور, [سنابشوت](../../EFI-setup/config.md#acpi)
  في propertree قام باضافتها لك
 
 ### Entries
@@ -214,7 +214,7 @@ comments: true
 	| **-v** |هذا احد اهم اوامر الاقلاع في عالم الهاكنتوش, يقوم بتفعيل وضع تفصيل حاله الاقلاع لاظهار جميع العمليات التي يقوم بها النظام. بدونه لايمكن معرفة سبب بانك بشكل صحيح فهو يظهر  معلومات مثلا حالة الاجهزه ايت مرحلة اقلاع فيها الجهاز وغيرها   |
 	| **debug=0x100** | يقوم بتعطيل اعاده التشغيل في حالة حصول بانك في الاقلاع, لاعطائك فرصة لقرائة سبب توقف النظام **يستحسن استخدامة اثناء التثبيت وحل المشاكل** |
 	| **keepsyms=1** | مرافق ل debug=0x100 بحيث يخبر النظام بطباعة علامات عند حصول بانك لاعطاء معلومات اكثر عن سبب حصول البانك بالاساس. |
-	| **alcid=XX** | يستخدم لتحديد نوع كروت الصوت لتعريف [AppleALC.kext](/EFI-setup/gathering-kexts#sound) قائمة الكروت الصوت والرقم الخاص بها [من هنا](https://github.com/acidanthera/applealc/wiki/supported-codecs) **استخدم الارقام بعد كلمت layout** |
+	| **alcid=XX** | يستخدم لتحديد نوع كروت الصوت لتعريف [AppleALC.kext](../../EFI-setup/gathering-kexts.md#sound) قائمة الكروت الصوت والرقم الخاص بها [من هنا](https://github.com/acidanthera/applealc/wiki/supported-codecs) **استخدم الارقام بعد كلمت layout** |
 
 	* **اوامر اقلاع لكروت الشاشة**:
 
@@ -301,7 +301,7 @@ comments: true
 
 ### Drivers
 اضافه جميع ملفات الفريموير (EFI),
-تم اضافتها مسبقا بواسطه [سنابشوت](/EFI-setup/config/#acpi)
+تم اضافتها مسبقا بواسطه [سنابشوت](../../EFI-setup/config.md#acpi)
 propertree 
 
 ### APFS
