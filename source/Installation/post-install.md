@@ -72,7 +72,7 @@ chmod +x MountEFI.command
 
 لتعطيل النصوص المخصصه لحل المشاكل و تحسين دقه اوبن كور علي تعديل الاتي في **الكونفق**:
 
-![](/img/post-install/nvram.jpg)
+![](../img/post-install/nvram.jpg)
 
 **`NVRAM -> Add -> 7C436110-AB2A-4BBB-A880-FE41995C9F82`**:
 
@@ -84,7 +84,7 @@ chmod +x MountEFI.command
 	- `01`: دقه عاديه
 	- `02`: لتفعيل دقه HIDPI و ضروري لعمل FireVault على الشاشات الصغيرة
 
-![](/img/post-install/misc-debug.jpg)
+![](../img/post-install/misc-debug.jpg)
 
 **تحت `Misc -> Debug`**
 
@@ -93,7 +93,7 @@ chmod +x MountEFI.command
 - `Misc -> Debug -> Target`: 3
 	- يستخدم لتحديد درجه تسجيل الاخطاء في اوبن كور [خيارات اكثر هنا](https://dortania.github.io/OpenCore-Install-Guide/troubleshooting/debug.html)
 
-![](/img/post-install/uefi.jpg)
+![](../img/post-install/uefi.jpg)
 
 **`UEFI -> Output`**:
 
@@ -105,13 +105,13 @@ chmod +x MountEFI.command
 
 للاقلاع المباشر للماك بدون الحاجه لضغط اي زر, توجه لاعدادت النظام ثم قرص بدء التشغيل او Startup Disk
 
-![](/img/post-install/settingsmenu.jpg)
+![](../img/post-install/settingsmenu.jpg)
 
 ثم بعدها قم بختيار الهاردسك الصحيح للاقلاع
 
 ???+ info "ملحوظة"
 	في حاله عدم القدرة عمل تعديلات قم الضغط على علامه القفل ثم ضع كلمه مرور الحساب
-![](/img/post-install/selectdrive.png)
+![](../img/post-install/selectdrive.png)
 
 ## اخفاء قائمه الاقلاع في الاوبن كور
 
@@ -123,7 +123,7 @@ chmod +x MountEFI.command
 
 ثم عطل **Misc -> Boot -> ShowPicker**
 
-![](/img/post-install/disable-picker.png)
+![](../img/post-install/disable-picker.png)
 
 وسيتم اختيار النظام الافتراضي الذي تم اختياره في [الخطوة السابقة](#_4)
 

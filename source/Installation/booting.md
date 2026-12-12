@@ -10,10 +10,10 @@ comments: true
 يرجى التاكد من الاتي قبل محاوله الاقلاع:
 
 - تم نقل ملف ال EFI بشكل صحيح.
-- تاكد ان ملفات  الموجوده في `EFI/OC/Drivers` هي ==OpenRuntime.efi== و ==Hfsplus.efi== و  ==OpenCanopy.efi==(لتفعيل الواجهه الرسومية) [فقط](/EFI-setup/Opencore/)
-- تاكد ان الملف الموجود في `EFI/OC/Tools` هو ==OpenShell.efi== [فقط]((/EFI-setup/Opencore/))
-- يرجى التاكد من ال SSDTT [كامله وصحيحة لجهازك.](/EFI-setup/ACPI)
-- [استخدام الكيكستات التي تحتاجها فقط](/EFI-setup/gathering-kexts/)
+- تاكد ان ملفات  الموجوده في `EFI/OC/Drivers` هي ==OpenRuntime.efi== و ==Hfsplus.efi== و  ==OpenCanopy.efi==(لتفعيل الواجهه الرسومية) [فقط](../EFI-setup/Opencore.md)
+- تاكد ان الملف الموجود في `EFI/OC/Tools` هو ==OpenShell.efi== [فقط](../EFI-setup/Opencore.md)
+- يرجى التاكد من ال SSDTT [كامله وصحيحة لجهازك.](../EFI-setup/ACPI.md)
+- [استخدام الكيكستات التي تحتاجها فقط](../EFI-setup/gathering-kexts.md)
 - يرجى التاكد من بناء الكونفق بشكل صحيح من [هنا](https://opencore.slowgeek.com/) قم بختيار جيل معالجك وفي حاله وجود اي مشكله يرجى مراجعه الاعدادت او [ابلاغانا في المجتمع](https://forum.هاكنتوش.com)
 
 
@@ -32,9 +32,9 @@ comments: true
 * Secure Boot
 * Serial/COM Port
 * Parallel Port
-* VT-d (يمكن تفعيله بحاله تفعيل `DisableIoMapper`في kernel-quirks)
+* VT-d (يمكن تفعيله فقط عند تفعيل `DisableIoMapper` في Kernel -> Quirks)
 * CSM
-* Thunderbolt(لبداية التثبيت فقط, لان مداخل Thunderbolt قد يحدث مشاكل اذا لم يتم تجهيزه بشكل صحيح)
+* Thunderbolt (لبداية التثبيت فقط، لأن مداخل Thunderbolt قد تسبب مشاكل إذا لم تُجهّز بشكل صحيح)
 * Intel SGX
 * Intel Platform Trust
 * CFG Lock ( او MSR 0xE2 write protection)(**ضروري جدا ان يكون معطل بدونه قم  بتفعيل `AppleCpuPmCfgLock` و `AppleXcpmCfgLock` في Kernel -> Quirks. بدونهم لن يقلع النظام**)
@@ -53,21 +53,21 @@ comments: true
 
 الان يجب الاقلاع من ال USB, قم بختيار قسم ال UEFI من ال usb
 مثال:
-![](/img/usb-selection.jpg)
+![](../img/usb-selection.jpg)
 
 ثم اختار macOS Base System (External) / Install macOS XXXXXX (External) لاختيار النظام.
 
 اذا توقفت الشاشه عن التحرك **لأكتر من 15 دقيقة** اذهب الى[ قسم حلول الهاكنتوش](https://forum.xn--mgbg4a8cpdl.com/c/hackintosh-fix/) قد تلاقي حل لمشكلتك.
 **اذا لم يكن حل صور الشاشة** ثم قم بفتح موضوع بالقسم الخاص باصدار الماك الخاص بك في [**مجتمع هاكنتوش بالعربي**](https://forum.هاكنتوش.com)
 
-![](/img/debug-example.jpg)
+> صورة توضيحية غير متوفرة في الأرشيف.
 مثال على توقف الاقلاع مع تفعيل -v 
 
 اذا تم اقلاع النظام بنجاح اختار اللغه العربيه, ثم توجه الى اداره الاقراص
 
 بعدها نضغط على عرض ثم نختار اظهار كل الاجهزة
 
-![](/img/list-all-devices.jpg)
+![](../img/list-all-devices.jpg)
 
 بعد ذلك ستجد وحدة التخزين الداخله موجوده, قم بختيارها ثم اختار مسح.
 
