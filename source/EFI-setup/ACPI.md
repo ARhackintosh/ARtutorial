@@ -118,13 +118,13 @@ comments: true
 	في حاله عدم وجود بايثون على الجهاز, سيطلب منك السكربت تنزيله.
 	اكتب **y** للموافقه على تنزيله.
 
-	![](/img/no-python.png)
+	![](../img/no-python.png)
 
 ??? info "طريقه تنزيل السكربت"
 	تنزل السكربت بالضغط على زر Code ثم Download ZIP
-	![](/img/Github-zip.png)
+	![](../img/Github-zip.png)
 
-![](/img/EFI-setup/ACPI/dumb-dsdt.png)
+![](../img/EFI-setup/ACPI/dumb-dsdt.png)
 
 بعد فتح السكربت قم بختيار Dump DSDT (في هذه الحالة رقم 8) حتى ناخذ ال DSDT الاساسي.
 
@@ -154,13 +154,13 @@ comments: true
 	في حاله عدم وجود بايثون على الجهاز, سيطلب منك السكربت تنزيله.
 	اكتب **y** للموافقه على تنزيله.
 
-	![](/img/no-python.png)
+	![](../img/no-python.png)
 
 ??? info "طريقه تنزيل السكربت"
 	تنزل السكربت بالضغط على زر Code ثم Download ZIP  
-	![](/img/Github-zip.png)
+	![](../img/Github-zip.png)
 
-![](/img/EFI-setup/ACPI/dumb-dsdt.png)
+![](../img/EFI-setup/ACPI/dumb-dsdt.png)
 
 بعد فتح السكربت قم بختيار Dump DSDT (في هذه الحالة رقم 8) حتى ناخذ ال DSDT الاساسي.
 ثم اختار رقم 4 
@@ -199,20 +199,20 @@ comments: true
 	في حاله عدم وجود بايثون على الجهاز, سيطلب منك السكربت تنزيله.
 	اكتب **y** للموافقه على تنزيله.
 
-	![](/img/no-python.png)
+	![](../img/no-python.png)
 
 ??? info "طريقه تنزيل السكربت"
 	تحمل السكربت بالضغط على زر Code ثم Download ZIP
-	![](/img/Github-zip.png)
+	![](../img/Github-zip.png)
 
-![](/img/EFI-setup/ACPI/dumb-dsdt.png)
+![](../img/EFI-setup/ACPI/dumb-dsdt.png)
 
 بعد فتح السكربت قم بختيار Dump DSDT (في هذه الحالة رقم 8) حتى ناخذ ال DSDT الاساسي.
 ثم اختار رقم 6 
 
 ???+ info "ملاحظة"
 	قد تظهر لك كلمه `ssdt-awac not needed` بحيث بعض الحالات الاجهزه لاتحتاج هذا ال ssdt. اذا ظهرت لك هذه الرساله تخطى هذا الملف.
-	![](/img/EFI-setup/ACPI/awac-notneeded.jpg)
+	![](../img/EFI-setup/ACPI/awac-notneeded.jpg)
 
 بعد ذلك ستجد `SSDT-AWAC.aml` او `SSDT-RTC0.aml` على حسب جهازك, موجود في ملف جديد اسمه Results موجود داحل موقع البرنامج على جهازك.
 
@@ -230,13 +230,13 @@ comments: true
 	في حاله عدم وجود بايثون على الجهاز, سيطلب منك السكربت تنزيله.
 	اكتب **y** للموافقه على تنزيله.
 
-	![](/img/no-python.png)
+	![](../img/no-python.png)
 
 ??? info "طريقه تنزيل السكربت"
 	تحمل السكربت بالضغط على زر Code ثم Download ZIP 
-	![](/img/Github-zip.png)
+	![](../img/Github-zip.png)
 
-![](/img/EFI-setup/ACPI/dumb-dsdt.png)
+![](../img/EFI-setup/ACPI/dumb-dsdt.png)
 
 بعد فتح السكربت قم بختيار  Dump DSDT (في هذه الحالة رقم 8) حتى ناخذ ال DSDT الاساسي.
 ثم اختار رقم 5
@@ -257,13 +257,13 @@ comments: true
 	في حاله عدم وجود بايثون على الجهاز, سيطلب منك السكربت تنزيله.
 	اكتب **y** للموافقه على تنزيله.
 
-	![](/img/no-python.png)
+	![](../img/no-python.png)
 
 ??? info "طريقه تنزيل السكربت"
 	تحمل السكربت بالضغط على زر Code ثم Download ZIP 
-	![](/img/Github-zip.png)
+	![](../img/Github-zip.png)
 
-![](/img/EFI-setup/ACPI/dumb-dsdt.png)
+![](../img/EFI-setup/ACPI/dumb-dsdt.png)
 
 بعد فتح السكربت قم بختيار Dump DSDT (في هذه الحالة رقم 8) حتى ناخذ ال DSDT الاساسي.
 
@@ -307,13 +307,13 @@ comments: true
 	في حاله عدم وجود بايثون على الجهاز, سيطلب منك السكربت تنزيله.
 	اكتب **y** للموافقه على تنزيله.
 
-	![](/img/no-python.png)
+	![](../img/no-python.png)
 
 ??? info "طريقه تنزيل السكربت"
 	تحمل السكربت بالضغط على زر Code ثم Download ZIP  
-	![](/img/Github-zip.png)
+	![](../img/Github-zip.png)
 
-![](/img/EFI-setup/ACPI/dumb-dsdt.png)
+![](../img/EFI-setup/ACPI/dumb-dsdt.png)
 
 بعد فتح السكربت قم بختيار Dump DSDT (في هذه الحالة رقم 8) حتى ناخذ ال DSDT الاساسي.
 
@@ -321,7 +321,7 @@ comments: true
 
 ثم عند ظهور هذه الشاشه **اضغط انتر**
 
-![](/img/EFI-setup/ACPI/ssdt-hpet.png)
+![](../img/EFI-setup/ACPI/ssdt-hpet.png)
 
 بعد ذلك ستجد الSSDT موجود في ملف جديد اسمه Results موجود في موقع البرنامج على جهازك.
 

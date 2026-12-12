@@ -21,7 +21,7 @@ comments: true
 
 ??? info "طريقه التنزيل"
 	تنزيل البرنامج يكون بالضغط على زر Code ثم Download ZIP
-	![](/img/Github-zip.png)
+	![](../img/Github-zip.png)
 
 
 - [GenSMbios](https://github.com/corpnewt/GenSMBIOS)
@@ -30,19 +30,19 @@ comments: true
 
 ??? info "طريقه التنزيل"
 	تنزيل البرنامج يكون بالضغط على زر Code ثم Download ZIP
-	![](/img/Github-zip.png)
+	![](../img/Github-zip.png)
 
 ## نقل الكونفق الى ملف EFI
 
 اذهب الى ملف docs الموجود في الملف المضغوط الخاص ب Opencore ثم قم بنسخ `Sample.plist` ثم ألصقة في `EFI/OC` وغير اسمه الى `config.plist`
 
-![](/img/EFI-setup/archive-sample.png)
+![](../img/EFI-setup/archive-sample.png)
 
 ## كيفية تعديل الكونفق
 
 في الصفحات القادمة سنطلب من اضافه عناصر جديده للكونفق او تعديلها.
 
-![](/img/EFI-setup/propertree-guide.png)
+![](../img/EFI-setup/propertree-guide.png)
 
 ???+ tip "ملحوظة"
 
@@ -62,12 +62,12 @@ comments: true
 **مثال عملي على استخدام البرنامج في الشرح:**
 
 
-![](/img/config-setup/3rd-gen/deviceprop.png)
+![](../img/config-setup/3rd-gen/deviceprop.png)
 
 **عنوان السطر هو نفس عنوان المربع في الاسفل**
 
 ???+ note "PciRoot(0x0)/Pci(0x2,0x0)"
-	هذا القسم مخصص لتحديد باتشات ال Framebuffer لكيكست [WhateverGreen](/EFI-setup/gathering-kexts#gpus)
+	هذا القسم مخصص لتحديد باتشات ال Framebuffer لكيكست [WhateverGreen](../EFI-setup/gathering-kexts.md#gpus)
 
 	| AAPL,ig-platform-id | وصف |
 	| :--- | :--- |
@@ -99,28 +99,28 @@ comments: true
 ???+ Warning "تنبيه"
 	في كل مرة تقوم باضافه اي ملف جديد على ال efi سواء كيكست او ssdt او غيرة تقوم بعمل سنابشوت مره اخرى
 
-![](/img/EFI-setup/propertree-snapshot.png)
+![](../img/EFI-setup/propertree-snapshot.png)
 
 ## PC / مكتبي
 
 | اسم الجيل | السلسة | تاريخ الاصدار |
 | :--- | :--- | :--- |
-| [3-Ivy Bridge](/config-setup/3rd-gen) | 3XXX | 2012 |
-| [4-Haswell](/config-setup/4th-gen) | 4XXX | 2013-2014 |
-| [6-Skylake](/config-setup/6th-gen) | 6XXX | 2015-2016 |
-| [7-Kaby Lake](/config-setup/7th-gen) | 7XXX | 2017 |
-| [8/9-Coffee Lake](/config-setup/8th-gen) | 8XXX-9XXX | 2017-2019 |
-| [10-Comet Lake](/config-setup/10th-gen) | 10XXX | 2020 |
+| [3-Ivy Bridge](../config-setup/desktop/3rd-gen.md) | 3XXX | 2012 |
+| [4-Haswell](../config-setup/desktop/4th-gen.md) | 4XXX | 2013-2014 |
+| [6-Skylake](../config-setup/desktop/6th-gen.md) | 6XXX | 2015-2016 |
+| [7-Kaby Lake](../config-setup/desktop/7th-gen.md) | 7XXX | 2017 |
+| [8/9-Coffee Lake](../config-setup/desktop/8th-gen.md) | 8XXX-9XXX | 2017-2019 |
+| [10-Comet Lake](../config-setup/desktop/10th-gen.md) | 10XXX | 2020 |
 
 ## Laptop / لابتوب
 
 | اسم الجيل | السلسة | تاريخ الاصدار |
 | :--- | :--- | :--- |
-| [3-Ivy Bridge](/config-setup/laptops/3rd-gen/) | 3XXX | 2012 |
-| [4-Haswell](/config-setup/laptops/4th-gen/) | 4XXX | 2013-2014 |
-| [5-Broadwell](/config-setup/laptops/5th-gen/) | 5XXX | 2014-2015 |
-| [6-Skylake](/config-setup/laptops/6th-gen/) | 6XXX | 2015-2016 |
-| [7-Kaby Lake](/config-setup/laptops/7th-gen/) | 7XXX | 2017 |
-| [8-Coffee Lake](/config-setup/laptops/8th-gen/) | 8XXX | 2017-2018 |
-| [9/10-Coffee Lake plus و Comet Lake](/config-setup/laptops/9th-gen/) | 9XXX-10XXX | 2019-2020 |
-| [10-ice Lake](/config-setup/laptops/ice-lake/) | 10XXGX | 2019-2020 |
+| [3-Ivy Bridge](../config-setup/laptops/3rd-gen.md) | 3XXX | 2012 |
+| [4-Haswell](../config-setup/laptops/4th-gen.md) | 4XXX | 2013-2014 |
+| [5-Broadwell](../config-setup/laptops/5th-gen.md) | 5XXX | 2014-2015 |
+| [6-Skylake](../config-setup/laptops/6th-gen.md) | 6XXX | 2015-2016 |
+| [7-Kaby Lake](../config-setup/laptops/7th-gen.md) | 7XXX | 2017 |
+| [8-Coffee Lake](../config-setup/laptops/8th-gen.md) | 8XXX | 2017-2018 |
+| [9/10-Coffee Lake plus و Comet Lake](../config-setup/laptops/9th-gen.md) | 9XXX-10XXX | 2019-2020 |
+| [10-ice Lake](../config-setup/laptops/ice-lake.md) | 10XXGX | 2019-2020 |

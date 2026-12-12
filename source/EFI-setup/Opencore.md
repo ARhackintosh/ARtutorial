@@ -20,14 +20,14 @@ comments: true
 
 بعد ذلك توجه الى ``EFI/OC/Drivers`` وقم بحذف جميع الملفات ماعدا ==OpenRuntime.efi== **و** ==OpenCanopy.efi== لتفعيل الواجهه الرسوميه للاوبن كور
 
-![](/img/Opencore/drivers.png)
+![](../img/Opencore/drivers.png)
 
 بعد ذلك قم بتنزيل **[Hfsplus.efi](https://github.com/acidanthera/OcBinaryData/blob/master/Drivers/HfsPlus.efi)** عنطريق الضغط على زر download  ثم ضعه داخل ملف ``EFI/OC/Drivers``
 
 ## Tools
 توجه الى ``EFI/OC/Tools`` وقم بحذف جميع الملفات الا ==OpenShell.efi== لانه يساعد على حل المشاكل في الاقلاع.
 
-![](/img/Opencore/tools.png)
+![](../img/Opencore/tools.png)
 
 ???+ Warning "تنبيه"
 	توضع ملفات الكيكست(`kext.`) في ``EFI/OC/Kexts``
