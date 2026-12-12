@@ -36,6 +36,10 @@ theme:
     - toc.follow
     - toc.integrate
     - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.tooltips
+    - search.highlight
   language: ar
   font: false
   logo: img/artutorial-logo.webp
